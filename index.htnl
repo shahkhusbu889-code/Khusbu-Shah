@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khusbu Shah | Digital Marketing Portfolio</title>
+  <style>
+    :root {
+      --bg: #0f1f18;
+      --surface: #162b22;
+      --card: #1d362b;
+      --text: #eef5f0;
+      --muted: #b0c4b8;
+      --accent: #6ee7b7;
+      --accent-dark: #10b981;
+      --border: #2a4a3c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header / Nav */
+    header {
+      border-bottom: 1px solid var(--border);
+      background-color: rgba(15, 31, 24, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.3px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 28px;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #0b1913;
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 28px;
+      font-size: 0.98rem;
+    }
+
+    /* Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .card-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .skill-box h3 {
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .skill-box p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Contact */
+    .contact-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin: 10px auto 22px;
+      max-width: 520px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero {
+        padding: 48px 0 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">Khusbu<span>.</span></a>
+        <div class="nav-links">
+          <a href="#work">Case Studies</a>
+          <a href="#skills">Skills</a>
+          <a href="#certifications">Certifications</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <span class="badge">Digital Marketer &bull; GA4 Certified &bull; Biratnagar, Nepal</span>
+      <h1>Turning brand stories into measurable Meta Ads growth.</h1>
+      <p>
+        I'm <strong>Khusbu Shah</strong>, a digital marketer and third-year BBS student focused on
+        Facebook &amp; Instagram ad campaigns, Google Analytics 4 tracking, and strategy-led brand case studies.
+      </p>
+      <div class="cta-group">
+        <a href="#work" class="btn btn-primary">View Case Studies</a>
+        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+      </div>
+    </section>
+
+    <!-- Case Studies & Projects -->
+    <section id="work">
+      <h2>Case Studies &amp; Campaigns</h2>
+      <p class="section-subtitle">Selected paid social campaigns, brand strategy decks, and growth audits.</p>
+
+      <div class="grid">
+        <article class="card">
+          <div>
+            <div class="tag-row">
+              <span class="tag">Meta Ads</span>
+              <span class="tag">Campaign Proposal</span>
+              <span class="tag">Local Business</span>
+            </div>
+            <h3>Sil Ko Sekuwa — Awareness Campaign</h3>
+            <p>
+              Developed a digital advertising proposal and configured an awareness-stage Facebook and Instagram
+              ad campaign following owner approval to drive local footfall and brand reach.
+            </p>
+          </div>
+          <a href="#" class="card-link">View Campaign Deck &rarr;</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="tag-row">
+              <span class="tag">Brand Strategy</span>
+              <span class="tag">Gen Z Audience</span>
+              <span class="tag">Canva Deck</span>
+            </div>
+            <h3>HUBA Nepal — Fragrance Launch Case Study</h3>
+            <p>
+              Speculative digital marketing case study covering brand positioning, mission/vision, Gen Z audience
+              targeting, and launch strategy for the Solarin and Lunaris fragrances.
+            </p>
+          </div>
+          <a href="#" class="card-link">View Case Study &rarr;</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="tag-row">
+              <span class="tag">Market Gap Analysis</span>
+              <span class="tag">QR Campaign</span>
+              <span class="tag">Visual Case Study</span>
+            </div>
+            <h3>Xtreme Energy Drink — Interactive Campaign</h3>
+            <p>
+              Analyzed Xtreme Energy Drink's market gap strategy and sports-focused QR interactive campaign,
+              formatted as a visual case study for LinkedIn publication.
+            </p>
+          </div>
+          <a href="#" class="card-link">Read Case Study &rarr;</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="tag-row">
+              <span class="tag">Meta Ads Manager</span>
+              <span class="tag">Partner Access</span>
+              <span class="tag">A/B Creative Testing</span>
+            </div>
+            <h3>Local Cafe — Meta Ad Set Structure</h3>
+            <p>
+              Managed Meta Business Portfolio Partner Access setup and structured ad sets across multiple
+              static image and reel creative variants for optimized performance.
+            </p>
+          </div>
+          <a href="#" class="card-link">See Structure &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2>Core Skills &amp; Tools</h2>
+      <p class="section-subtitle">Tools and platforms I use to plan, launch, and measure campaigns.</p>
+
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Paid Social</h3>
+          <p>Meta Ads Manager, Meta Business Portfolio, Partner Access, Campaign Structuring &amp; Creative Testing</p>
+        </div>
+        <div class="skill-box">
+          <h3>Analytics &amp; Tracking</h3>
+          <p>Google Analytics 4 (GA4), Conversion Measurement, Audience Insights &amp; Reporting</p>
+        </div>
+        <div class="skill-box">
+          <h3>Strategy &amp; Content</h3>
+          <p>Brand Positioning, Case Study Writing, Inbound Strategy, Copywriting &amp; LinkedIn Content</p>
+        </div>
+        <div class="skill-box">
+          <h3>Design &amp; Workflow</h3>
+          <p>Canva Pitch Decks, Google Docs, Google Sheets, GitHub Pages</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications">
+      <h2>Certifications &amp; Education</h2>
+      <p class="section-subtitle">Verified credentials and ongoing learning.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Google Analytics 4 (GA4) Certification</h3>
+          <p>Issued via Google Skillshop &bull; Verified digital badge covering setup, events, and reporting.</p>
+        </div>
+        <div class="card">
+          <h3>Inbound &amp; Digital Marketing Training</h3>
+          <p>Continuous coursework across HubSpot Academy and Coursera in inbound strategy and analytics.</p>
+        </div>
+        <div class="card">
+          <h3>Bachelor of Business Studies (BBS)</h3>
+          <p>Third-year undergraduate student focusing on business fundamentals and marketing strategy.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="contact-box">
+        <h2>Let's Work Together</h2>
+        <p>
+          Open to digital marketing internships, freelance Meta Ads management, and brand strategy collaborations.
+        </p>
+        <div class="cta-group" style="justify-content: center;">
+          <a href="mailto:your.email@example.com" class="btn btn-primary">Email Me</a>
+          <a href="YOUR_LINKEDIN_URL" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn Profile</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Khusbu Shah &bull; Built with GitHub Pages
+    </div>
+  </footer>
+
+</body>
+</html>
